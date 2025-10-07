@@ -1,0 +1,23 @@
+# Docker Compose for XeVoice
+version: '3.8'
+
+services:
+  xevoice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xevoice-app
+    ports:
+      - "3200:3200"
+    environment:
+      - NODE_ENV=production
+      - PORT=3200
+    env_file:
+      - .env.local
+    restart: unless-stopped
+    networks:
+      - xevoice-network
+
+networks:
+  xevoice-network:
+    driver: bridge
